@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>jamuno wines-premum wines</title>
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JAMUNO Wines - Premium Wines</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #7a1c3f;
+            --secondary: #c9a26a;
+            --light: #f8f4e9;
+            --dark: #2c1810;
+            --accent: #b33c5e;
+            --whatsapp: #25d366;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--dark), var(--primary));
+            color: var(--light);
+            overflow-x: hidden;
+            transition: background 2s ease;
+        }
+
+        .dynamic-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.3;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, rgba(0,0,0,0) 70%);
+        }
+
+        header {
+            padding: 1.5rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo {
+            width: 50px;
+            height: 50px;
+            position: relative;
+        }
+
+        .wine-glass {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .glass-stem {
+            position: absolute;
+            top: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 20px;
+            background: var(--secondary);
+            border-radius: 2px;
+        }
+
+        .glass-base {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 6px;
+            background: var(--secondary);
+            border-radius: 3px;
+        }
+
+        .glass-bowl {
+            position: absolute;
+            top: 5px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 30px;
+            height: 25px;
+            border: 3px solid var(--secondary);
+            border-bottom: none;
+            border-radius: 50% 50% 0 0;
+        }
+
+        .wine-liquid {
+            position: absolute;
+            bottom: 18px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 24px;
+            height: 12px;
+            background: var(--primary);
+            border-radius: 50% 50% 0 0;
+        }
+
+        .logo-text {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--secondary);
+            text-shadow: 0 0 10px rgba(201, 162, 106, 0.5);
+        }
+
+        .logo-text span {
+            color: var(--light);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1.1rem;
+            padding: 0.5rem 1rem;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+        }
+
+        nav a:hover {
+            background: rgba(201, 162, 106, 0.2);
+            color: var(--secondary);
+        }
+
+        .hero {
+            min-height: 90vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem 5%;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            text-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero p {
+            font-size: 1.4rem;
+            max-width: 700px;
+            margin-bottom: 2.5rem;
+            line-height: 1.6;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--secondary);
+            color: var(--dark);
+            padding: 0.8rem 2.5rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+            background: #e0b87d;
+        }
+
+        .whatsapp-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: var(--whatsapp);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            z-index: 100;
+            transition: all 0.3s ease;
+            animation: pulse 2s infinite;
+        }
+
+        .whatsapp-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 20px rgba(37, 211, 102, 0.4);
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 15px rgba(37, 211, 102, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+            }
+        }
+
+        section {
+            padding: 5rem 5%;
+            position: relative;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--secondary);
+            border-radius: 2px;
+        }
+
+        .about-content {
+            display: flex;
+            gap: 3rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .about-text {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .about-text h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: var(--secondary);
+        }
+
+        .about-text p {
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .product-card {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        .product-img {
+            height: 250px;
+            width: 100%;
+            display: block;
+            object-fit: cover; /* ensures the image fills the box */
+            object-position: center center;
+            transition: transform 0.5s ease;
+        }
+
+        .product-card:hover .product-img {
+            transform: scale(1.05);
+        }
+
+        .product-info {
+            padding: 1.5rem;
+        }
+
+        .product-info h3 {
+            font-size: 1.4rem;
+            margin-bottom: 0.8rem;
+            color: var(--secondary);
+        }
+
+        .product-info p {
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+
+        .price {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--secondary);
+        }
+
+        .services {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .service-card {
+            background: rgba(255, 255, 255, 0.08);
+            padding: 2.5rem 2rem;
+            border-radius: 15px;
+            text-align: center;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            color: var(--secondary);
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .service-card p {
+            line-height: 1.7;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .social-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--light);
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .social-link:hover {
+            transform: translateY(-5px);
+            background: var(--secondary);
+            color: var(--dark);
+        }
+
+        .whatsapp-link {
+            background: var(--whatsapp) !important;
+            color: white !important;
+        }
+
+        .whatsapp-link:hover {
+            background: #128c7e !important;
+        }
+
+        footer {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 2.5rem 5%;
+            text-align: center;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-logo .logo {
+            width: 40px;
+            height: 40px;
+        }
+
+        .footer-logo-text {
+            font-size: 1.8rem;
+            color: var(--secondary);
+        }
+
+        .footer-logo-text span {
+            color: var(--light);
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 1.5rem 0;
+            gap: 0.8rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.1rem;
+        }
+
+        .contact-item i {
+            color: var(--whatsapp);
+            font-size: 1.3rem;
+        }
+
+        .copyright {
+            margin-top: 1.5rem;
+            opacity: 0.8;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes colorChange {
+            0% { background-color: #7a1c3f; }
+            25% { background-color: #5a2a4d; }
+            50% { background-color: #8c1d3a; }
+            75% { background-color: #6a2c5a; }
+            100% { background-color: #7a1c3f; }
+        }
+
+        .color-changing {
+            animation: colorChange 15s infinite;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            .hero p {
+                font-size: 1.2rem;
+            }
+            
+            nav ul {
+                gap: 1rem;
+            }
+            
+            nav a {
+                font-size: 1rem;
+                padding: 0.4rem 0.8rem;
+            }
+            
+            .logo-container {
+                gap: 8px;
+            }
+            
+            .logo {
+                width: 40px;
+                height: 40px;
+            }
+            
+            .logo-text {
+                font-size: 1.8rem;
+            }
+            
+            .whatsapp-btn {
+                width: 50px;
+                height: 50px;
+                font-size: 1.5rem;
+                bottom: 20px;
+                right: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .about-content {
+                flex-direction: column;
+            }
+            
+            .logo-container {
+                gap: 6px;
+            }
+            
+            .logo {
+                width: 35px;
+                height: 35px;
+            }
+            
+            .logo-text {
+                font-size: 1.6rem;
+            }
+            
+            .whatsapp-btn {
+                width: 45px;
+                height: 45px;
+                font-size: 1.3rem;
+            }
+        }
+        /* Responsive site-wide adjustments */
+
+        /* Header / Navigation */
+        .nav-toggle {
+            display: none;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+        }
+
+        .nav-toggle .bar {
+            display: block;
+            width: 22px;
+            height: 2px;
+            background: var(--light);
+            margin: 4px 0;
+            transition: transform 0.2s ease, opacity 0.2s ease;
+        }
+
+        /* Mobile nav behavior */
+        @media (max-width: 768px) {
+            nav ul {
+                display: none; /* hidden by default on mobile */
+                position: absolute;
+                top: 100%;
+                right: 5%;
+                background: rgba(0,0,0,0.5);
+                backdrop-filter: blur(6px);
+                padding: 0.75rem 1rem;
+                border-radius: 10px;
+                flex-direction: column;
+                gap: 0.5rem;
+                z-index: 50;
+            }
+
+            header.nav-open nav ul {
+                display: flex;
+            }
+
+            .nav-toggle { display: flex; }
+            header { padding: 1rem 4%; }
+        }
+
+        /* Hero and section spacing adjustments on smaller screens */
+        @media (max-width: 768px) {
+            .hero { padding: 1.5rem 4%; min-height: 60vh; }
+            .hero h1 { font-size: 2.6rem; }
+            .hero p { font-size: 1rem; }
+            section { padding: 3rem 4%; }
+        }
+
+        @media (max-width: 480px) {
+            .hero { padding: 1rem 3%; min-height: 50vh; }
+            .hero h1 { font-size: 2rem; }
+            .hero p { font-size: 0.95rem; }
+            section { padding: 2rem 3%; }
+        }
+
+        /* Product images adapt */
+        .product-img { height: 220px; }
+        @media (max-width: 768px) { .product-img { height: 180px; } }
+        @media (max-width: 480px) { .product-img { height: 140px; } }
+
+        /* Footer tweaks */
+        @media (max-width: 768px) {
+            footer { padding: 2rem 4%; }
+            .footer-content { align-items: flex-start; }
+            .contact-info { align-items: flex-start; }
+        }
+
+        /* Slideshow: responsive 16:9 but smaller so it doesn't dominate the page */
+        .slideshow-container {
+            width: 100%;
+            max-width: 800px; /* reduced width on large screens to make slideshow smaller */
+            position: relative;
+            margin: 16px auto; /* center and give vertical spacing */
+            aspect-ratio: 16 / 9; /* width:100% -> height calculated to maintain 16:9 */
+            overflow: hidden;
+            border-radius: 12px; /* rounded corners for the whole slideshow */
+            box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+        }
+
+        .slideshow-container .slide { height: 100%; }
+
+        .slideshow-container .slide img {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover; /* ensure image fills the container without distortion */
+            object-position: center center;
+        }
+
+        /* Responsive adjustments for slideshow */
+        @media (max-width: 1100px) { .slideshow-container { max-width: 700px; } }
+
+        /* Laptop-specific: match slideshow width on laptops (approx. drinks.ng) */
+        @media (min-width: 992px) and (max-width: 1366px) {
+            .slideshow-container {
+                max-width: 1000px; /* laptop-only size to match drinks.ng slideshow on laptops */
+            }
+        }
+        @media (max-width: 768px) { .slideshow-container { width: 92%; margin: 14px auto; max-height: 32vh; } }
+        @media (max-width: 480px) { .slideshow-container { width: 92%; margin: 10px auto; max-height: 24vh; border-radius: 8px; } .slideshow-container .slide img { object-position: center top; } .slideshow-container .dot { height: 16px; width: 16px; margin: 0 4px; display: inline-block; } }
+
+        /* Scroll-to-top floating button (behaves like whatsapp button) */
+        .top-btn {
+            position: fixed;
+            bottom: 100px; /* sits above whatsapp button */
+            right: 30px;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: var(--secondary);
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+            z-index: 110;
+            transition: opacity 0.25s ease, transform 0.25s ease;
+            opacity: 0;
+            transform: translateY(8px);
+            pointer-events: none;
+        }
+
+        .top-btn.show {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+
+        .top-btn:hover { transform: translateY(-3px); }
+
+        /* Bottom navigation bar (mobile) */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(20,20,20,0.85);
+            display: none; /* only show on small screens */
+            z-index: 105;
+            box-shadow: 0 -4px 18px rgba(0,0,0,0.25);
+            backdrop-filter: blur(6px);
+        }
+
+        .bottom-nav .nav-inner {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            padding: 8px 6px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .bottom-nav-link {
+            color: var(--light);
+            text-decoration: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-size: 12px;
+            gap: 4px;
+            opacity: 0.95;
+        }
+
+        .bottom-nav-link i { font-size: 18px; }
+
+        @media (max-width: 768px) {
+            .bottom-nav { display: block; }
+            /* make room for bottom nav by trimming footer spacing */
+            body { padding-bottom: 64px; }
+        }
+
+    </style>
+</head>
+<body>
+    <div class="dynamic-bg"></div>
+    
+    <header>
+        <div class="logo-container">
+            <div class="logo">
+                <div class="wine-glass">
+                    <div class="glass-bowl"></div>
+                    <div class="wine-liquid"></div>
+                    <div class="glass-stem"></div>
+                    <div class="glass-base"></div>
+                </div>
+            </div>
+            <div class="logo-text">JAMUNO<span>WINE</span></div>
+        </div>
+        <!-- Mobile nav toggle -->
+        <button class="nav-toggle" aria-label="Toggle navigation">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </button>
+        <nav>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#products">Products</a></li>
+                <li><a href="#services">Services</a></li>
+            </ul>
+        </nav>
+    </header>
+    <!-- Slideshow Section -->
+    <div class="slideshow-container">
+        <div class="slide fade" style="display: block;">
+            <img src="wine2.jpg" alt="slide 1">
+        </div>
+        <div class="slide fade" style="display: none;">
+            <img src="wine4.jpg" alt="slide 2">
+        </div>
+        <div class="slide fade" style="display: none;">
+            <img src="wine5.jpg" alt="slide 3">
+        </div>
+        <div class="slide fade" style="display: none;">
+            <img src="wine6.jpg" alt="slide 4">
+        </div>
+        <div class="slide fade" style="display: none;">
+            <img src="wine.jpg" alt="slide 5">
+        </div>
+        <!-- Dots -->
+        <div style="text-align:center; margin-top: 10px;">
+            <span class="dot" style="cursor:pointer; height:15px; width:15px; margin:0 2px; background-color:#c9a26a; border-radius:50%; display:inline-block;"></span>
+            <span class="dot" style="cursor:pointer; height:15px; width:15px; margin:0 2px; background-color:#c9a26a; border-radius:50%; display:inline-block;"></span>
+            <span class="dot" style="cursor:pointer; height:15px; width:15px; margin:0 2px; background-color:#c9a26a; border-radius:50%; display:inline-block;"></span>
+            <span class="dot" style="cursor:pointer; height:15px; width:15px; margin:0 2px; background-color:#c9a26a; border-radius:50%; display:inline-block;"></span>
+            <span class="dot" style="cursor:pointer; height:15px; width:15px; margin:0 2px; background-color:#c9a26a; border-radius:50%; display:inline-block;"></span>
+        </div>
+    </div>
+    <script>
+    let slideIndex = 0;
+    const slides = document.querySelectorAll('.slide');
+    const dots = document.querySelectorAll('.dot');
+    function showSlides(n) {
+        slides.forEach((slide, i) => {
+            slide.style.display = (i === n) ? 'block' : 'none';
+            dots[i].style.backgroundColor = (i === n) ? '#7a1c3f' : '#c9a26a';
+        });
+    }
+    function nextSlide() {
+        slideIndex = (slideIndex + 1) % slides.length;
+        showSlides(slideIndex);
+    }
+    dots.forEach((dot, i) => {
+        dot.addEventListener('click', () => {
+            slideIndex = i;
+            showSlides(slideIndex);
+        });
+    });
+    showSlides(slideIndex);
+    setInterval(nextSlide, 4000);
+    </script>
+    <script>
+        // Mobile navigation toggle
+        const headerEl = document.querySelector('header');
+        const navToggle = document.querySelector('.nav-toggle');
+        const navLinks = document.querySelectorAll('nav a');
+
+        if (navToggle) {
+            navToggle.addEventListener('click', () => {
+                headerEl.classList.toggle('nav-open');
+            });
+        }
+
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                // close nav after selection on small screens
+                if (headerEl.classList.contains('nav-open')) headerEl.classList.remove('nav-open');
+            });
+        });
+    </script>
+    <section id="home" class="hero">
+        <h1>Experience the Art of Fine Wine</h1>
+        <p>Discover our curated collection of premium wines from renowned vineyards around the world. Each bottle tells a story of tradition, passion, and exceptional craftsmanship.</p>
+        <a href="#products" class="btn">Explore Collection</a>
+    </section>
+
+    <section id="about" class="color-changing">
+        <h2 class="section-title">Our Story</h2>
+        <div class="about-content">
+            <div class="about-text">
+                <h3>Passion for Perfection</h3>
+                <p>Founded in 2010, VinElegance began with a simple mission: to bring the world's finest wines to discerning enthusiasts. Our journey started in the sun-drenched vineyards of Bordeaux and has since expanded to include exceptional vintages from Napa Valley, Tuscany, and beyond.</p>
+                <p>We believe that wine is more than a beverage—it's an experience that connects people, cultures, and moments. Our team of expert sommeliers travels the globe to source only the most distinctive and characterful wines that reflect their terroir and heritage.</p>
+                <p>At jamuno wines, sustainability is at our core. We partner with blessed fescredo global ent that practice organic and biodynamic farming, ensuring that every bottle not only delights your palate but also respects our planet.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="products">
+        <h2 class="section-title">Our Collection</h2>
+        <div class="products">
+            <div class="product-card">
+                <img class="product-img" src="wine.jpg" alt="Château Margaux 2015">
+                <div class="product-info">
+                    <h3>Château Margaux 2015</h3>
+                    <p>A legendary Bordeaux with notes of blackcurrant, cedar, and violet. Full-bodied with elegant tannins and remarkable aging potential.</p>
+                    <div class="price">$850</div>
+                </div>
+            </div>
+            
+            <div class="product-card">
+                <img class="product-img" src="wine2.jpg" alt="Opus One 2018">
+                <div class="product-info">
+                    <h3>Opus One 2018</h3>
+                    <p>Napa Valley's iconic blend of Cabernet Sauvignon and Bordeaux varietals. Rich blackberry, cassis, and subtle oak with a velvety finish.</p>
+                    <div class="price">$420</div>
+                </div>
+            </div>
+            
+            <div class="product-card">
+                <img class="product-img" src="wine4.jpg" alt="Barolo Riserva 2016">
+                <div class="product-info">
+                    <h3>Barolo Riserva 2016</h3>
+                    <p>Piedmont's "King of Wines" with intense aromas of rose, tar, and dried cherry. Powerful structure with refined tannins and exceptional complexity.</p>
+                    <div class="price">$180</div>
+                </div>
+            </div>
+            
+            <div class="product-card">
+                <img class="product-img" src="wine5.jpg" alt="Dom Pérignon 2012">
+                <div class="product-info">
+                    <h3>Dom Pérignon 2012</h3>
+                    <p>Champagne's most celebrated vintage with vibrant citrus, brioche, and mineral notes. Perfect balance of power and finesse with a lingering finish.</p>
+                    <div class="price">$250</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="color-changing">
+        <h2 class="section-title">Our Services</h2>
+        <div class="services">
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-wine-bottle"></i>
+                </div>
+                <h3>Wine Selection</h3>
+                <p>Personalized recommendations based on your preferences and occasions. Our sommeliers curate collections tailored to your taste profile.</p>
+            </div>
+            
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-gift"></i>
+                </div>
+                <h3>Gift Packaging</h3>
+                <p>Elegant gift boxes and custom engraving services for special occasions. Make your wine gift truly memorable.</p>
+            </div>
+            
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-truck"></i>
+                </div>
+                <h3>Premium Delivery</h3>
+                <p>Temperature-controlled shipping to ensure your wines arrive in perfect condition. Express delivery options available.</p>
+            </div>
+            
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-glass-whiskey"></i>
+                </div>
+                <h3>Tasting Events</h3>
+                <p>Exclusive virtual and in-person tasting experiences with winemakers and experts. Discover new favorites in a convivial setting.</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="social-links">
+        <a href="https://wa.me/2349169543475" class="social-link whatsapp-link" target="_blank"><i class="fab fa-whatsapp"></i></a>
+        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">
+                <div class="logo">
+                    <div class="wine-glass">
+                        <div class="glass-bowl"></div>
+                        <div class="wine-liquid"></div>
+                        <div class="glass-stem"></div>
+                        <div class="glass-base"></div>
+                    </div>
+                </div>
+                <div class="footer-logo-text">JAMUNO<span>WINE</span></div>
+            </div>
+            <p>Curating exceptional wine experiences since 2010</p>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <i class="fab fa-whatsapp"></i>
+                    <span>+234 9169543475</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <span>info@jamunowine.com</span>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2025 jamuno wine. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/2349169543475" class="whatsapp-btn" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Scroll to top floating button -->
+    <button class="top-btn" aria-label="Scroll to top" title="Back to top">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <!-- Bottom navigation (mobile) -->
+    <nav class="bottom-nav" aria-label="Mobile navigation">
+        <div class="nav-inner">
+            <a href="#home" class="bottom-nav-link"><i class="fas fa-home"></i><span>Home</span></a>
+            <a href="#products" class="bottom-nav-link"><i class="fas fa-box-open"></i><span>Products</span></a>
+            <a href="#services" class="bottom-nav-link"><i class="fas fa-concierge-bell"></i><span>Services</span></a>
+            <a href="#about" class="bottom-nav-link"><i class="fas fa-info-circle"></i><span>About</span></a>
+            <a href="https://wa.me/2349169543475" class="bottom-nav-link" target="_blank"><i class="fab fa-whatsapp"></i><span>Chat</span></a>
+        </div>
+    </nav>
+
+    <script>
+        // Dynamic background color changer
+        const body = document.body;
+        const colorPalettes = [
+            { primary: '#7a1c3f', secondary: '#c9a26a', dark: '#2c1810' },
+            { primary: '#5a2a4d', secondary: '#d4b88c', dark: '#1e1a15' },
+            { primary: '#8c1d3a', secondary: '#e0c59a', dark: '#2a1510' },
+            { primary: '#6a2c5a', secondary: '#c9a26a', dark: '#221a18' }
+        ];
+        
+        let currentPalette = 0;
+        
+        function changeColors() {
+            const palette = colorPalettes[currentPalette];
+            document.documentElement.style.setProperty('--primary', palette.primary);
+            document.documentElement.style.setProperty('--secondary', palette.secondary);
+            document.documentElement.style.setProperty('--dark', palette.dark);
+            
+            currentPalette = (currentPalette + 1) % colorPalettes.length;
+        }
+        
+        // Change colors every 8 seconds
+        setInterval(changeColors, 8000);
+        
+        // Dynamic wine images rotation
+        const wineImages = [
+       
+        ];
+        
+        let currentImageIndex = 0;
+        
+        function rotateWineImages() {
+            const productCards = document.querySelectorAll('.product-card');
+            productCards.forEach((card, index) => {
+                const imgElement = card.querySelector('.product-img');
+                const nextImageIndex = (currentImageIndex + index) % wineImages.length;
+                imgElement.style.backgroundImage = `url('${wineImages[nextImageIndex]}')`;
+            });
+            
+            currentImageIndex = (currentImageIndex + 1) % wineImages.length;
+        }
+        
+        // Rotate wine images every 12 seconds
+        setInterval(rotateWineImages, 12000);
+        
+        // Smooth scrolling for navigation
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                window.scrollTo({
+                    top: targetElement.offsetTop - 80,
+                    behavior: 'smooth'
+                });
+            });
+        });
+        
+        // Initialize with first set of images
+        rotateWineImages();
+    </script>
+    <script>
+        // Scroll-to-top button behavior
+        const topBtn = document.querySelector('.top-btn');
+        const whatsappBtn = document.querySelector('.whatsapp-btn');
+
+        function checkScrollForTop() {
+            const showAfter = 300; // px scrolled
+            if (window.scrollY > showAfter) {
+                topBtn.classList.add('show');
+            } else {
+                topBtn.classList.remove('show');
+            }
+        }
+
+        window.addEventListener('scroll', checkScrollForTop);
+
+        topBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Wire bottom nav links to smooth-scroll and close mobile nav if open
+        document.querySelectorAll('.bottom-nav-link').forEach(link => {
+            const href = link.getAttribute('href');
+            if (href && href.startsWith('#')) {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    if (target) window.scrollTo({ top: target.offsetTop - 80, behavior: 'smooth' });
+                });
+            }
+        });
+
+        // Run initial check in case the page is loaded scrolled
+        checkScrollForTop();
+    </script>
+</body>
+</html>
+</body>
+</html>
+
+<head>
+    
+  
+</body>
+</html>

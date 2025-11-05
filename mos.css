@@ -1,0 +1,45 @@
+/* navbar */
+.Navbar{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+    color: white;
+    background-color: blueviolet;
+}
+a{
+    text-decoration: none;
+    color: white;
+    
+}
+
+.logo{
+    font-size: 1rem;
+    font-weight: bolder;
+
+}
+
+.nav-link{
+    display: flex;
+    gap: 2rem;
+
+}
+
+/* hero section */
+.hero{
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+    padding: 3rem 2rem;
+    background-color: aliceblue;
+}
+img{
+    width: 40rem;
+}
+
+@media (max-width:1024px){
+    .hero{
+        gap: 1rem;
+    }
+    
+}

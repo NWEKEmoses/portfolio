@@ -1,0 +1,233 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+div {
+    display: flex;
+    font-family: Arial, sans-serif;
+    gap: 10px;
+    background-color: #092256;
+    color: white;
+    align-items: center;
+
+}
+
+.nav1 {
+    background-color: #092256;
+    font-size: 14px;
+    display: flex;
+    gap: 20px;
+}
+
+.nav1:hover {
+    cursor: pointer;
+}
+
+#first {
+    background-color: #ffffff33;
+    padding: 10px;
+    border-radius: 20px;
+}
+
+#sec {
+    background-color: #092256;
+    padding: 10px;
+    border-radius: 20px;
+}
+
+#sec:hover {
+    cursor: pointer;
+}
+
+.nav2 {
+    font-size: 14px;
+    display: flex;
+    gap: 50px;
+    flex-direction: row;
+    margin-left: 100px;
+}
+
+.pro {
+    display: flex;
+    gap: 5px;
+    align-items: center;
+}
+
+.com {
+    display: flex;
+    gap: 5px;
+    align-items: center;
+}
+
+.ted {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.nav3 {
+    display: flex;
+    font-size: 14px;
+    gap: 30px;
+    margin-left: 100px;
+
+}
+
+
+#navbutton {
+    display: flex;
+    border: 1px solid black;
+    background-color: #C4E9FD;
+    padding: 8px 12px;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+.ab {
+    padding: 16px 5px;
+}
+
+.pro:hover .Products {
+    display: block;
+}
+
+.Products {
+    display: none;
+    position: absolute;
+    background-color: aqua;
+    top: 68px;
+    height: 200px;
+    cursor: pointer;
+}
+
+.innerproduct {
+    position: relative;
+    display: flex;
+    gap: 50px;
+}
+
+.mainbank {
+    position: absolute;
+    background-color: pink;
+}
+
+.innerbank {
+    /* position: relative; */
+    background-color: aqua;
+}
+
+.ps {
+    display: flex;
+    position: relative;
+    width: 300px;
+    height: 100px;
+    background-color: red;
+    justify-content: center;
+    margin-top: 100px;
+
+}
+
+/* .ps::before {
+    position: absolute;
+    content: " ";
+    width: 500px;
+    height: 10px;
+    background-color: black;
+    top: -30px;
+
+} */
+
+.ps::after {
+    position: absolute;
+    content: " ";
+    width: 300px;
+    height: 10px;
+    background-color: black;
+    top: -30px;
+
+}
+
+.box{
+    width: 100px;
+    height: 100px;
+    background-color: red;
+    margin-top: 50px;
+    animation: change 3s infinite;
+    position: relative;
+
+}
+
+/* @keyframes change{
+    25%{background-color: red;}
+    50%{background-color: blue;}
+    75%{background-color: grey;}
+    100%{background-color: green;}
+} */
+
+/* @keyframes change{
+    0%{left: 0%; background-color: #092256;}
+    50%{left: 200px;}
+    
+} */
+
+@keyframes change{
+    0%{left: 0px; transform: rotate(0deg);}
+    100%{left: 500px; transform: rotate(360deg);}
+}
+
+.box:hover{
+    animation-play-state: paused;
+}
+
+h1{
+    text-align: center;
+    opacity: 0;
+    animation: fade 3s ease-in-out forwards;
+}
+
+@keyframes fade{
+    0%{opacity: 0; transform: translateX(30px);}
+    100%{opacity: 1; transform: translateX(0);}
+}
+.con{
+    font-size: 30px;
+    animation: cont 5s steps(10) 1s forwards;
+}
+
+
+@keyframes conti{
+    from {width: 0%;}
+    to {width: 30px;}
+}
+@keyframes conti{
+    5% {border: transparent;}
+}
+
+button{
+    position: relative;
+}
+
+
+button::after{
+    content: " ";
+    position: absolute;
+    width: 0;
+    height: 7px;
+    background-color: orange;
+    bottom: 0;
+    left: 0;
+    top: 20px;
+    transition: width 1s ease;
+}
+
+button:hover::after{
+    width: 90px;
+}
